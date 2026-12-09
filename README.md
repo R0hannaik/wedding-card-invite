@@ -47,7 +47,7 @@ RSVP_SECRET=rose-mango-7731-baraat-kesar
 2. Go to [vercel.com/new](https://vercel.com/new), sign in with GitHub and import the repository.
 3. Before clicking Deploy, open **Environment Variables** and add `GOOGLE_SCRIPT_URL` and `RSVP_SECRET`.
 4. Click **Deploy**. You'll get a link like `your-project.vercel.app`.
-5. Optional: **Settings → Domains** to add your own domain, then add a `SITE_URL` environment variable with it (e.g. `https://aaravandishita.com`) and redeploy so link previews use it.
+5. Optional: **Settings → Domains** to add your own domain, then add a `SITE_URL` environment variable with it (e.g. `https://karananddeesha.com`) and redeploy so link previews use it.
 
 Every time you push a change to GitHub, Vercel updates the site automatically.
 

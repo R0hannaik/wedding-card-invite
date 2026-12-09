@@ -28,11 +28,11 @@ export type ItineraryItem = {
 
 export const wedding = {
   couple: {
-    first: "Aarav",
-    second: "Ishita",
-    initials: ["A", "I"] as const,
+    first: "Karan",
+    second: "Deesha",
+    initials: ["K", "D"] as const,
   },
-  families: "Malhotra & Deshpande",
+  families: "Thakkar & Kharah",
   /** Countdown target, with the India time-zone offset */
   weddingAt: "2027-02-13T17:30:00+05:30",
   dateDigits: "13 · 02 · 2027",
