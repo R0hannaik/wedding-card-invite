@@ -29,8 +29,8 @@ export default function Intro() {
         document.body.classList.add("ready");
         burstPetals(window.innerWidth / 2, window.innerHeight * 0.45, window.innerWidth < 600 ? 120 : 200);
         startAmbientPetals();
-      }, reduce ? 50 : 1350),
-      window.setTimeout(() => setStage("removed"), reduce ? 700 : 2200),
+      }, reduce ? 50 : 3000),
+      window.setTimeout(() => setStage("removed"), reduce ? 700 : 3800),
     );
   };
 
@@ -39,13 +39,16 @@ export default function Intro() {
 
   return (
     <div className={`intro${stage !== "closed" ? " open" : ""}${stage === "gone" ? " gone" : ""}`} role="dialog" aria-label="Wedding invitation envelope">
-      <Lotus />
-      <div className="deva" style={{ fontSize: 17 }}>॥ श्री गणेशाय नमः ॥</div>
-      <p className="intro-fam">The {wedding.families} Families</p>
-      <p className="intro-inv">request the pleasure of your company</p>
+      <div className="intro-head">
+        <Lotus />
+        <div className="deva" style={{ fontSize: 17 }}>॥ श्री गणेशाय नमः ॥</div>
+        <p className="intro-fam">The {wedding.families} Families</p>
+        <p className="intro-inv">request the pleasure of your company</p>
+      </div>
       <div className="env">
         <div className="back" />
         <div className="letter">
+          <span className="f-deva">॥ शुभ विवाह ॥</span>
           <b>{coupleNames}</b>
           <small>{wedding.dateDigits}</small>
         </div>

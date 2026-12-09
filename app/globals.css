@@ -81,11 +81,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .env > * { position: absolute; inset: 0; }
 .env .back { background: linear-gradient(#e9dbc2, #dccaa9); border-radius: 6px; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5); }
 .env .letter {
-  inset: 6% 7% 8%; background: var(--ivory); border-radius: 4px;
-  display: grid; place-items: center; align-content: center; color: var(--dark);
-  transition: transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.55s;
+  inset: 6% 7% 8%; background: var(--ivory); border-radius: 4px; z-index: 1;
+  display: grid; place-items: center; align-content: center; gap: 4px; color: var(--dark);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
 }
+.env .letter::before { content: ""; position: absolute; inset: 6px; border: 1px solid #d8b46a; border-radius: 2px; pointer-events: none; }
+.env .letter .f-deva { font-size: 14px; color: #a8783a; }
 .env .letter b { font: 400 clamp(30px, 6vw, 40px)/1 var(--script); color: var(--wine); }
 .env .letter small { font-size: 13px; letter-spacing: 0.12em; color: #8a6a45; margin-top: 6px; }
 .env .front, .env .flap { width: 100%; height: 100%; overflow: visible; }
@@ -106,7 +107,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .intro.open .flap { transform: rotateX(180deg); z-index: 0; }
 .intro.open .seal { transform: scale(0.4); opacity: 0; }
 .intro.open .seal::after { display: none; }
-.intro.open .letter { transform: translateY(-58%); }
+/* Card slides up out of the pocket, then comes forward in front of the envelope */
+.intro-head, .tap { transition: opacity 0.5s; }
+.intro.open .intro-head, .intro.open .tap { opacity: 0; }
+.intro.open .letter { animation: letter-out 1.9s cubic-bezier(0.3, 0.6, 0.2, 1) 0.45s forwards; }
+@keyframes letter-out {
+  0% { transform: translateY(0); z-index: 1; }
+  45% { transform: translateY(-82%); z-index: 1; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15); }
+  46% { z-index: 6; }
+  100% { transform: translateY(-4%) scale(1.14); z-index: 6; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45); }
+}
 
 /* ===== Hero ===== */
 .hero { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; align-content: center; gap: 6px; padding: 60px 18px 40px; text-align: center; }
